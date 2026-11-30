@@ -1,0 +1,58 @@
+name: Publish severinium
+
+# Zips the severinium harness (ports/severinium) and uploads it as
+# severinium.zip to the rolling Severin release. No Servo build, no Actions
+# artifacts, manual only. The same harness source always gives the same zip,
+# so re-running on an unchanged tree re-uploads identical bytes.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  SEVERIN_RELEASE_TAG: latest-severin-debian12-linux-release
+
+jobs:
+  publish:
+    name: Zip and upload severinium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            ports/severinium
+            ci/local-runtime
+
+      - name: Build severinium.zip twice and compare
+        run: |
+          set -Eeuo pipefail
+          python3 ci/local-runtime/build-severinium-zip.py --out "$RUNNER_TEMP/severinium.zip"
+          python3 ci/local-runtime/build-severinium-zip.py --out "$RUNNER_TEMP/again.zip"
+          cmp "$RUNNER_TEMP/severinium.zip" "$RUNNER_TEMP/again.zip"
+          python3 -m zipfile --test "$RUNNER_TEMP/severinium.zip"
+
+      - name: Upload to the Severin release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          gh release upload "$SEVERIN_RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            "$RUNNER_TEMP/severinium.zip" --clobber
+          digest="$(sha256sum "$RUNNER_TEMP/severinium.zip" | cut -d' ' -f1)"
+          {
+            echo "### severinium.zip"
+            echo
+            echo "- Source: \`$GITHUB_SHA\` (ports/severinium)"
+            echo "- sha256: \`$digest\`"
+            echo "- Size: $(stat -c %s "$RUNNER_TEMP/severinium.zip") bytes"
+            echo
+            echo "https://github.com/$GITHUB_REPOSITORY/releases/download/$SEVERIN_RELEASE_TAG/severinium.zip"
+          } >> "$GITHUB_STEP_SUMMARY"

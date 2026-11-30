@@ -1,0 +1,31 @@
+{
+  "entry": "demo/index.html",
+  "viewport": [1024, 640],
+  "outdir": "agent-shots",
+  "steps": [
+    {"goto": "demo/index.html"},
+    {"click": "#load"},
+    {"wait": "return document.querySelectorAll('#items li').length === 5", "timeout": 10},
+
+    {"comment": "number everything interactive, shoot it, act by number"},
+    {"labels": true},
+    {"shot": "20-labeled", "min_colors": 150},
+    {"click_nth": 1},
+    {"wait": "return document.getElementById('modal').classList.contains('open')", "timeout": 5},
+    {"shot": "21-modal-labeled", "min_colors": 100},
+
+    {"comment": "the click must have changed the screen (a dead click fails here); no max: the modal's backdrop dims every pixel"},
+    {"diff": ["20-labeled", "21-modal-labeled"], "min_changed": 1000},
+
+    {"click_nth": 3},
+    {"wait": "return !document.getElementById('modal').classList.contains('open')", "timeout": 5},
+    {"reset": true},
+    {"shot": "22-clean", "min_colors": 150},
+
+    {"comment": "filtering is a small, local change: assert it stayed small"},
+    {"fill": {"selector": "#q", "value": "aur"}},
+    {"sleep": 0.3},
+    {"shot": "23-filtered", "min_colors": 100},
+    {"diff": ["22-clean", "23-filtered"], "min_changed": 100, "max_changed_ratio": 0.2}
+  ]
+}

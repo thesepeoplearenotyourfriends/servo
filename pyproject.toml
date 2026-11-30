@@ -25,6 +25,8 @@ extend-exclude = [
     "components/shared/**",
     "components/script_bindings/third_party/**",
     "tests/**",
+    # severinium: portable stdlib-only harness shipped on its own as severinium.zip; keeps its own style
+    "ports/severinium/**",
 ]
 
 [tool.ruff.lint]

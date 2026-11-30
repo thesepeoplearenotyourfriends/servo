@@ -1,0 +1,195 @@
+{
+  "tool": "severinium",
+  "version": "0.2.0",
+  "entry": "demo/index.html",
+  "package_id": null,
+  "viewport": [
+    1024,
+    640
+  ],
+  "elapsed_s": 7.15,
+  "passed": 17,
+  "failed": 0,
+  "results": [
+    {
+      "step": "goto",
+      "ok": true,
+      "detail": "file:///tmp/run/severinium/examples/demo/index.html"
+    },
+    {
+      "step": "wait",
+      "ok": true,
+      "detail": "return document.querySelectorAll('#items li').length === 5"
+    },
+    {
+      "step": "comment",
+      "ok": true,
+      "detail": "number everything interactive, shoot it, act by number"
+    },
+    {
+      "step": "labels",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "step": "shot",
+      "name": "20-labeled",
+      "ok": true,
+      "detail": "1024x640, 2697 distinct colors, top #1d222b 86%",
+      "path": "/tmp/run/severinium/examples/agent-shots/20-labeled.png"
+    },
+    {
+      "step": "click_nth",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "step": "wait",
+      "ok": true,
+      "detail": "return document.getElementById('modal').classList.contains('open')"
+    },
+    {
+      "step": "shot",
+      "name": "21-modal-labeled",
+      "ok": true,
+      "detail": "1024x640, 2638 distinct colors, top #0d0f13 79%",
+      "path": "/tmp/run/severinium/examples/agent-shots/21-modal-labeled.png"
+    },
+    {
+      "step": "comment",
+      "ok": true,
+      "detail": "the click must have changed the screen (a dead click fails here); no max: the modal's backdrop dims every pixel"
+    },
+    {
+      "step": "diff",
+      "ok": true,
+      "detail": "652012 px (99.5%) in bbox [0, 0, 1024, 640]",
+      "a": "/tmp/run/severinium/examples/agent-shots/20-labeled.png",
+      "b": "/tmp/run/severinium/examples/agent-shots/21-modal-labeled.png",
+      "pairs": [
+        {
+          "from": "#112222",
+          "to": "#000011",
+          "n": 521430
+        },
+        {
+          "from": "#112222",
+          "to": "#223344",
+          "n": 41817
+        },
+        {
+          "from": "#335577",
+          "to": "#112233",
+          "n": 7152
+        },
+        {
+          "from": "#334455",
+          "to": "#111122",
+          "n": 5134
+        },
+        {
+          "from": "#ff6677",
+          "to": "#772233",
+          "n": 4848
+        },
+        {
+          "from": "#ff7766",
+          "to": "#773322",
+          "n": 4122
+        },
+        {
+          "from": "#225577",
+          "to": "#112233",
+          "n": 3826
+        },
+        {
+          "from": "#cc5577",
+          "to": "#552233",
+          "n": 2755
+        }
+      ]
+    },
+    {
+      "step": "click_nth",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "step": "wait",
+      "ok": true,
+      "detail": "return !document.getElementById('modal').classList.contains('open')"
+    },
+    {
+      "step": "reset",
+      "ok": true
+    },
+    {
+      "step": "shot",
+      "name": "22-clean",
+      "ok": true,
+      "detail": "1024x640, 2633 distinct colors, top #1d222b 87%",
+      "path": "/tmp/run/severinium/examples/agent-shots/22-clean.png"
+    },
+    {
+      "step": "comment",
+      "ok": true,
+      "detail": "filtering is a small, local change: assert it stayed small"
+    },
+    {
+      "step": "shot",
+      "name": "23-filtered",
+      "ok": true,
+      "detail": "1024x640, 2463 distinct colors, top #1d222b 87%",
+      "path": "/tmp/run/severinium/examples/agent-shots/23-filtered.png"
+    },
+    {
+      "step": "diff",
+      "ok": true,
+      "detail": "2564 px (0.4%) in bbox [46, 349, 325, 152]",
+      "a": "/tmp/run/severinium/examples/agent-shots/22-clean.png",
+      "b": "/tmp/run/severinium/examples/agent-shots/23-filtered.png",
+      "pairs": [
+        {
+          "from": "#222222",
+          "to": "#112222",
+          "n": 110
+        },
+        {
+          "from": "#112233",
+          "to": "#112222",
+          "n": 91
+        },
+        {
+          "from": "#eeeeff",
+          "to": "#112222",
+          "n": 82
+        },
+        {
+          "from": "#eeddaa",
+          "to": "#112222",
+          "n": 69
+        },
+        {
+          "from": "#552222",
+          "to": "#112222",
+          "n": 67
+        },
+        {
+          "from": "#442222",
+          "to": "#112222",
+          "n": 62
+        },
+        {
+          "from": "#777777",
+          "to": "#223344",
+          "n": 54
+        },
+        {
+          "from": "#4488dd",
+          "to": "#112222",
+          "n": 51
+        }
+      ]
+    }
+  ]
+}
