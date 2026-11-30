@@ -1,0 +1,22 @@
+{
+  "entry": "demo/index.html",
+  "viewport": [1024, 640],
+  "outdir": "demo-shots",
+  "steps": [
+    {"goto": "demo/index.html"},
+    {"click": "#load"},
+    {"wait": "return document.querySelectorAll('#items li').length === 5", "timeout": 10},
+    {"check": "items rendered", "js": "return document.querySelectorAll('#items li').length === 5"},
+    {"shot": "01-loaded", "min_colors": 150, "max_top_ratio": 0.95},
+    {"click": "#modal-btn"},
+    {"wait": "return document.getElementById('modal').classList.contains('open')", "timeout": 5},
+    {"shot": "02-modal", "min_colors": 100},
+    {"click": "#modal-close"},
+    {"wait": "return !document.getElementById('modal').classList.contains('open')", "timeout": 5},
+    {"fill": {"selector": "#q", "value": "aur"}},
+    {"sleep": 0.2},
+    {"check": "filter keeps one item",
+     "js": "var v = Array.prototype.slice.call(document.querySelectorAll('#items li:not(.hidden)')); return v.length === 1 && v[0].textContent === 'Aurora Borealis';"},
+    {"shot": "03-filtered", "min_colors": 100}
+  ]
+}

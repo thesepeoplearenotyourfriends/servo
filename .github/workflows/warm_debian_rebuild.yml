@@ -884,10 +884,28 @@ jobs:
 
           # existing release-create code unchanged
 
+          # Replace only the assets this build made. The release also carries
+          # assets uploaded on their own, such as severinium.zip (see
+          # publish_severinium.yml): never delete or recreate the release, and
+          # check afterwards that every asset that was there still is.
+          list_assets() {
+            gh release view "$SEVERIN_RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --json assets --jq '.assets[].name' | sort
+          }
+          before="$(list_assets)"
+
           gh release upload "$SEVERIN_RELEASE_TAG" \
           --repo "$GITHUB_REPOSITORY" \
           "${assets[@]}" \
           --clobber
+
+          after="$(list_assets)"
+          lost="$(comm -23 <(printf '%s\n' "$before") <(printf '%s\n' "$after"))"
+          if [ -n "$lost" ]; then
+            echo "::error::release assets disappeared during upload: $lost"
+            exit 1
+          fi
+          echo "release assets kept: $(printf '%s ' $after)"
 
       - name: Show Severin download link
         run: |
