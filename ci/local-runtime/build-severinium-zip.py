@@ -10,11 +10,9 @@ machine, and its sha256 changes only when the content does.
 
     python3 ci/local-runtime/build-severinium-zip.py --out severinium.zip [--rev REV]
 
-Prints the zip's sha256. Publishing it never needs a Servo build:
-
-    gh release upload latest-severin-debian12-linux-release severinium.zip --clobber
-
-(or run the manual "Publish severinium" workflow).
+Prints the zip's sha256. Publishing it never needs a Servo build: replace
+severinium.zip on the release page in a browser (Edit, drop the file in), or
+run the manual "Publish severinium" workflow.
 """
 
 from __future__ import annotations

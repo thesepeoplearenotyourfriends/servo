@@ -442,13 +442,16 @@ python3 -m severinium run severinium/examples/demo-plan.json
 for t in severinium/tests/test_*.py; do python3 "$t" || break; done
 ```
 
-Publishing a change never rebuilds Servo. Commit it, then either run the
-manual **Publish severinium** workflow, or by hand:
+Publishing a change never rebuilds Servo. Commit it and build the zip:
 
 ```bash
 python3 ci/local-runtime/build-severinium-zip.py --out severinium.zip
-gh release upload latest-severin-debian12-linux-release severinium.zip --clobber
 ```
+
+Then, in a browser, open the release page, choose Edit, delete the old
+`severinium.zip`, drop the new one in and save. No GitHub CLI needed. (The
+manual **Publish severinium** workflow does the same build and upload in one
+click, if you ever prefer that.)
 
 The builder packages what git has committed under `ports/severinium` (not
 the working tree) and prints the sha256. The Servo build workflow replaces
